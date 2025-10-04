@@ -1,0 +1,30 @@
+mutation CreateHabitLog($habitId: UUID!, $isComplete: Boolean!, $logDate: Date!, $notes: String) @auth(level: USER) {
+  habitLog_insert(data: {habitId: $habitId, isComplete: $isComplete, logDate: $logDate, notes: $notes})
+}
+
+query ListHabitsForUser($userId: UUID!) @auth(level: USER) {
+  habits(where: {userId: {eq: $userId}}) {
+    id
+    name
+    description
+    frequency
+    reminderTime
+    category {
+      id
+      name
+      color
+    }
+  }
+}
+
+mutation UpdateCategory($id: UUID!, $name: String, $color: String) @auth(level: USER) {
+  category_update(id: $id, data: {name: $name, color: $color})
+}
+
+query ListHabitLogsForHabitAndDate($habitId: UUID!, $logDate: Date!) @auth(level: USER) {
+  habitLogs(where: {habitId: {eq: $habitId}, logDate: {eq: $logDate}}) {
+    id
+    isComplete
+    notes
+  }
+}

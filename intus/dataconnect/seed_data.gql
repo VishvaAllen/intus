@@ -1,0 +1,12 @@
+mutation SeedData @auth(level: USER) {
+  user_insertMany(data: [
+    {
+      displayName: "Alice",
+      email: "alice@example.com"
+    },
+    {
+      displayName: "Bob",
+      email: "bob@example.com"
+    }
+  ])
+}
